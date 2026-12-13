@@ -139,47 +139,6 @@ python -m PyInstaller --onefile --console --clean `
   --name "The Riftbreaker_TEXT_TOOL_Flego" `
   ".\riftbreaker_text_tool.py"
 ```
-
-### Odporúčanie pre GitHub repozitár
-- Do samotného Git repozitára nahrajte zdrojové súbory (`riftbreaker_text_tool.py`, `README.md`).
-- Skompilovaný `The Riftbreaker_TEXT_TOOL_Flego.exe` (a prípadne hotové prekladové ZIP balíčky z `DIST\`) publikujte v sekcii **GitHub Releases**.
-- Odporúčaný `.gitignore`:
-
-```gitignore
-*.exe
-*.zip
-*.crc
-ORIGINAL.TXT
-PREKLAD.TXT
-NOVE_TEXTY.TXT
-PREKLAD_DATA/
-DIST/
-__pycache__/
-build/
-*.spec
-```
-
----
-
-## Štruktúra súborov v priečinku hry
-
-```text
-The Riftbreaker\
-├── The Riftbreaker_TEXT_TOOL_Flego.exe   # Samostatný nástroj (nevyžaduje Python)
-├── riftbreaker_text_tool.py              # Zdrojový kód nástroja v Pythone
-├── README.md                             # Dokumentácia pre GitHub
-├── ORIGINAL.TXT                          # Extrahované anglické texty (1 záznam/riadok)
-├── PREKLAD.TXT                           # Pracovný súbor na preklad
-├── NOVE_TEXTY.TXT                        # Voliteľný zoznam nových textov po --update
-├── PREKLAD_DATA\
-│   ├── backup_packs\                     # Záloha originálnych startup .zip a .crc
-│   ├── extraction_map.json               # Mapovanie súborov, kľúčov a štatistika deduplikácie
-│   └── qa_report.txt                     # Záznam automatických opráv / fallbackov pri importe
-└── DIST\
-    ├── TheRiftbreaker_SK_Preklad.zip     # Komunitný balíček (inštalátor pre packs\)
-    └── TheRiftbreaker_SK_Preklad_MOD.zip # Komunitný balíček (mod do mods\)
-```
-
 > [!WARNING]
 > **Aktualizácie hry a pridanie nového DLC (Steam / Epic / GOG):**
 > Po aktualizácii hry alebo dokúpení nového DLC (napr. `dlc_4`) prepíše klient súbory v `packs\`. Spustite `The Riftbreaker_TEXT_TOOL_Flego.exe --update` — nástroj automaticky zálohuje nové archívy, zachová všetky existujúce preklady v `PREKLAD.TXT` a nové riadky vypíše do `NOVE_TEXTY.TXT`. Po ich preložení stačí spustiť nástroj znova pre import a vytvorenie aktualizovaných balíčkov v `DIST\`.
